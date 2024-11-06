@@ -1,5 +1,3 @@
-# Key Components
-
 ## Screen Setup and Game Loop
 
 The `BreakoutGame` class in `breakout_game.py` sets up the display, initializes game objects, and contains the main game loop.
