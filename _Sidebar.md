@@ -1,0 +1,26 @@
+# Breakout Game Project
+
+- [Home](Home)
+- **Getting Started**
+  - [Installation and Setup](Getting-Started)
+- **Project Structure**
+  - [File and Folder Organization](Project-Structure)
+- **Key Components**
+  - [Screen Setup and Game Loop](Key-Components#screen-setup-and-game-loop)
+  - [Game Objects](Key-Components#game-objects)
+  - [Game Configuration](Key-Components#game-configuration)
+  - [Collision Detection and Game Mechanics](Key-Components#collision-detection-and-game-mechanics)
+- **Game Development Concepts**
+  - [Game Loop](Game-Development-Concepts#game-loop)
+  - [Sprites and Sprite Groups](Game-Development-Concepts#sprites-and-sprite-groups)
+  - [Collision Detection](Game-Development-Concepts#collision-detection)
+- **Code Walkthrough**
+  - [BreakoutGame Class](Code-Walkthrough#breakoutgame-class)
+  - [Creating Bricks](Code-Walkthrough#creating-bricks)
+  - [Handling Collisions](Code-Walkthrough#handling-collisions)
+- **Explanation of Key Classes**
+  - [Paddle Class](Explanation-of-Key-Classes#paddle-class)
+  - [Ball Class](Explanation-of-Key-Classes#ball-class)
+  - [Brick Class](Explanation-of-Key-Classes#brick-class)
+- **Further Learning**
+  - [Python and Pygame Resources](Further-Learning)
