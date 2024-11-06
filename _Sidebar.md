@@ -1,6 +1,6 @@
 # Breakout Game Project
 
-- [Home](Home)
+- [Project Overview](Project Overview)
 - **Getting Started**
   - [Installation and Setup](Getting-Started)
 - **Project Structure**
