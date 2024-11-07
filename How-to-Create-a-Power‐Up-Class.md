@@ -87,6 +87,10 @@ from src.breakout.breakout_config import SCREEN_HEIGHT, POWERUP_WIDTH, POWERUP_H
 
 The `PowerUp` class represents how each power-up in the game will behave. A **class** is like a blueprint—it defines how the power-up looks and behaves. In this case, our power-up will be a colored square that falls down the screen.
 
+Where should you create `powerup.py`? 
+
+*Hint*: Where do we keep our other `game_object` files?
+
 ```python
 # powerup.py
 
@@ -256,3 +260,58 @@ Once you’ve found the spot, add the line above. This code will:
 2. Add the power-up to `self.all_sprites`, so it will be updated and drawn automatically in the game loop.
 
 After adding this code, run the game to test! When a brick is destroyed, a power-up should now appear and start moving down the screen.
+
+---
+
+## Additional Power-Up Features
+
+Now that you have a functional `PowerUp` class, let’s add some new features. Use the prompts below to guide your approach to each task.
+
+---
+
+#### 1. Adding a Random Chance for Power-Up Spawning
+
+Currently, a power-up is created every time a brick is destroyed. To make it more interesting, let’s give power-ups a **random chance to spawn** instead.
+
+- Think about where the power-up is created in your code. How could you add a condition so it only spawns some of the time?
+- Consider using Python’s `random` module. Is there a function that could generate a random chance or probability for each brick destruction?
+
+*Hint*: You might want to try using `random.random()` or `random.randint()` to control when a power-up appears.
+
+---
+#### 2. Detecting Collision Between the Power-Up and Paddle
+
+To make power-ups collectible, we need to detect when they collide with the paddle. Since this involves similar logic to the ball colliding with bricks, let’s start by reviewing how the ball’s collision detection works.
+
+- **Look at the Ball’s Collision Code**: Find the part of the code where the ball detects collisions with other objects, like bricks. Pay attention to how the `spritecollide` function is used to check for collisions with specific groups.
+- **Create a New Group for Collidable Objects**: To set up collision detection for the paddle, you’ll create a new group—let’s call it `paddle_collidables`—which will hold any objects that should interact with the paddle (like power-ups).
+- **Implement a Similar Collision Check**: Once the `paddle_collidables` group is set up, try adding code to check if the paddle collides with any power-ups. Mimic the ball’s collision handling approach as closely as possible.
+
+*Hints*:
+- Look at the function used to detect the ball’s collision with bricks. How could you apply a similar function to detect collisions between the paddle and power-ups?
+- Where in the game loop is the ball’s collision checked? This is likely a good place to check the paddle’s collisions with power-ups, too.
+---
+#### 3. Refactoring
+
+Once we’ve set up collision detection for both the paddle and power-ups, it might be a good idea to rename the ball’s collision function to make its purpose more explicit. 
+
+Consider:
+- Does the current name of the ball’s collision function clearly indicate that it’s for detecting collisions between the ball and bricks?
+- A more descriptive name can make your code easier to read and understand, especially as the game grows and involves more types of collisions.
+- Depending on your changes you may want to consider refactoring other variables and methods too.
+
+*Example*: If the function is currently named something general, like `check_collision`, you might rename it to something more specific, like `handle_ball_brick_collision`.
+
+This kind of renaming (or **refactoring**) is useful for improving code readability, making it clearer which function handles which types of collisions.
+
+---
+
+#### 4. Implementing `activate_power()`
+
+The next step is to define what happens when a player collects a power-up by creating an `activate_power()` method. This method will be called when a power-up collides with the paddle.
+
+- Think about where this method should go. Should it be part of the `PowerUp` class or the `BreakoutGame` class?
+- Consider what effects you’d like the power-up to apply. What would happen to the paddle if the power-up makes it larger, or if it adds an extra ball to the game?
+
+*Hint*: You might define this method to take the player or paddle as a parameter and then apply an effect based on the type of power-up.
+
