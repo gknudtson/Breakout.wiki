@@ -22,5 +22,7 @@
   - [Paddle Class](Explanation-of-Key-Classes#paddle-class)
   - [Ball Class](Explanation-of-Key-Classes#ball-class)
   - [Brick Class](Explanation-of-Key-Classes#brick-class)
+- **Lessons**
+  - [How-to-Create-a-Power‐Up-Class](How-to-Create-a-Power‐Up-Class)
 - **Further Learning**
   - [Python and Pygame Resources](Further-Learning)
