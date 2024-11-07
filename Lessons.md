@@ -1,0 +1,1 @@
+1. [Creating a PowerUp class](./How-to-Create-a-Power‐Up-Class): Resources and suggestions for learning more about Python, Pygame, and game development.
