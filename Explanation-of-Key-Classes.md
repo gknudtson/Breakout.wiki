@@ -18,4 +18,3 @@ The `Ball` class represents the bouncing ball.
 The `Brick` class represents a breakable brick.
 
 - **Attributes**: Width, height, color.
-- **Destroy Method**: Removes the brick from the game when hit by the ball.
