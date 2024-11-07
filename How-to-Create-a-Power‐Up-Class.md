@@ -2,15 +2,15 @@
 
 In this lesson, we’ll learn how to add "power-ups" to the Breakout game. Power-ups are special items that fall from destroyed bricks and give the player an advantage when collected, such as making the paddle larger or adding an extra ball.
 
-By the end of this lesson, you’ll know how to:
-1. Create a simple `PowerUp` object.
-2. Make the power-up fall from a brick.
-3. Detect when the player collects it.
-4. Apply an advantage to the player upon collection.
+By the end of this lesson, you’ll:
+1. Understand how **Python imports** work to organize and reuse code across multiple files.
+2. Gain an understanding of **Python classes** and how to use attributes and methods to define an object’s behavior.
+3. Create a functional `PowerUp` class with specific properties and actions.
+4. Set up power-ups to fall from destroyed bricks and integrate them into the game.
+5. Detect when the player collects a power-up and apply the corresponding advantage to enhance gameplay.
 
-## Step 1: Setting Up the Power-Up Object
 
-The first step is to set up the basic structure of our power-up.
+## Step 1: Setting Up Constants and Imports
 
 ### Defining Default Attributes
 
@@ -216,24 +216,29 @@ With methods, we can define other actions, like what happens when the player col
 - **Methods** are actions that an object can perform. They’re useful for making objects behave in specific ways, allowing us to add interactivity and movement to the game.
 - By combining attributes and methods, you can create flexible, interactive objects that add depth to your game. Try experimenting by writing your own methods to make objects act in new ways!
 
-```markdown
-## Adding the Power-Up to the Game
+## Adding the Power-Up to our Game
 
-Now that we have a functional `PowerUp` class that allows us to create power-ups moving down the screen, let’s integrate it into our main game file, `breakout_game.py`.
+Now that we have a functional `PowerUp` class, let’s integrate it into our main game file, `breakout_game.py`.
 
 ### Step 1: Importing the PowerUp Class
 
-First, we need to import the `PowerUp` class into `breakout_game.py` so we can create instances of it when needed. Look at your existing imports in `breakout_game.py` to find the best place to add this line. The import should look like this:
+First, we need to import the `PowerUp` class into `breakout_game.py` so we can create instances of it when needed. 
+
+Look at your existing imports in `breakout_game.py` what do you think our import should be?
 
 ```python
-from src.breakout.game_objects.power_up import PowerUp
-```
+import pygame
 
-This line assumes the `PowerUp` class is saved in `power_up.py` within your `game_objects` folder.
+from src.breakout.breakout_config import SCREEN_WIDTH, SCREEN_HEIGHT, BRICK_WIDTH, BRICK_HEIGHT, \
+    BRICK_PADDING, SCREEN_BACKGROUND_COLOR, FRAME_RATE
+from src.breakout.game_objects.brick import Brick
+from src.breakout.game_objects.paddle import Paddle
+from src.breakout.game_objects.ball import Ball
+```
 
 ### Step 2: Adding Power-Ups to the Game Loop
 
-Our goal is to make a power-up appear when a brick is destroyed. We’ll add code to create a new `PowerUp` at the position of the destroyed brick. You’ll need to choose the best spot in your game loop for this code, keeping in mind that it should be part of the collision logic for bricks.
+Our goal is to make a power-up appear when a brick is destroyed. We’ll add code to create a new `PowerUp` at the position of the destroyed brick. You’ll need to choose the best spot in your game loop for this code.
 
 Here’s the line we’ll add:
 
@@ -245,13 +250,9 @@ PowerUp(sprite.rect.center[0], sprite.rect.center[1]).add(self.all_sprites)
 
 Think about where this line should go in the code. Here’s a hint:
 - Look for where you handle the ball hitting a brick.
-- Since the power-up should appear when a brick is destroyed, this line should be added after the brick’s destruction code.
 
 Once you’ve found the spot, add the line above. This code will:
 1. Create a new `PowerUp` at the center of the destroyed brick’s position.
 2. Add the power-up to `self.all_sprites`, so it will be updated and drawn automatically in the game loop.
 
 After adding this code, run the game to test! When a brick is destroyed, a power-up should now appear and start moving down the screen.
-``` 
-
-This section explains how to import the `PowerUp` class, prompts the reader to find the correct spot to insert the line of code, and provides guidance on why it should be placed there. It also encourages testing the game to see the result.
