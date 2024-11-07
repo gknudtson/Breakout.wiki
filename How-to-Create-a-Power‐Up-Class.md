@@ -290,6 +290,11 @@ To make power-ups collectible, we need to detect when they collide with the padd
 *Hints*:
 - Look at the function used to detect the ball’s collision with bricks. How could you apply a similar function to detect collisions between the paddle and power-ups?
 - Where in the game loop is the ball’s collision checked? This is likely a good place to check the paddle’s collisions with power-ups, too.
+
+Once you've set up the collision check between the paddle and power-ups, **test your game again**. Try collecting a power-up with the paddle to confirm that the collision detection works correctly. 
+
+Testing regularly will help you ensure that each new part of your code functions properly before moving on.
+
 ---
 #### 3. Refactoring
 
@@ -314,4 +319,9 @@ The next step is to define what happens when a player collects a power-up by cre
 - Consider what effects you’d like the power-up to apply. What would happen to the paddle if the power-up makes it larger, or if it adds an extra ball to the game?
 
 *Hint*: You might define this method to take the player or paddle as a parameter and then apply an effect based on the type of power-up.
+
+After implementing the `activate_power()` method, **run your game to test the power-up effects**. Make sure the power-up behaves as intended when collected by the paddle. 
+
+By testing frequently, you'll be able to quickly spot any issues and confirm that each part of your code is working smoothly.
+
 
