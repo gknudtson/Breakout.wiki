@@ -86,7 +86,7 @@ The `PowerUp` class represents each power-up in the game. A **class** is like a 
 
 ```python
 class PowerUp(pygame.sprite.Sprite):  # This line sets up our power-up as a "sprite"
-    def __init__(self, x, y, width=POWERUP_WIDTH, height=POWERUP_HEIGHT, speed=POWERUP_SPEED, color='purple'):
+    def __init__(self, x, y, width=POWERUP_WIDTH, height=POWERUP_HEIGHT, speed=POWERUP_SPEED, color='cyan'):
         """
         Initialize a PowerUp object that falls down the screen and gives the player an advantage when collected.
 
@@ -96,7 +96,7 @@ class PowerUp(pygame.sprite.Sprite):  # This line sets up our power-up as a "spr
         width (int): The width of the power-up display (default is POWERUP_WIDTH).
         height (int): The height of the power-up display (default is POWERUP_HEIGHT).
         speed (int): The speed at which the power-up moves down the screen (default is POWERUP_SPEED).
-        color (str): The color of the power-up (default is 'purple').
+        color (str): The color of the power-up (default is 'cyan').
         """
         super().__init__()  # Sets up the power-up as a sprite in Pygame
 
